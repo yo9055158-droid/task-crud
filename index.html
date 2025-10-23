@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./css/all.min.css">
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+</head>
+
+<body>
+    <h1 class="text-center text-primary mt-2 mb-4">Product Management System</h1>
+    <div class="container">
+        <div class="row">
+            <div class="form-floating mb-3">
+                <input type="text" oninput="validateProductInput(this)" class="form-control" id="ProductName" placeholder="name@example.com">
+                <label for="ProductName" class="ms-2">Product Name</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="text" oninput="validateProductInput(this)"  class="form-control" id="ProductPrice" placeholder="123">
+                <label for="ProductPrice" class="ms-2">Product Price</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="text" oninput="validateProductInput(this)"  class="form-control" id="ProductCategory" placeholder="name@example.com">
+                <label for="ProductCategory" class="ms-2">Product Category</label>
+            </div>
+
+            <div class="form-floating">
+                <textarea oninput="validateProductInput(this)"  class="form-control" placeholder="Leave a comment here" id="ProductDescription"></textarea>
+                <label for="ProductDescription" class="ms-2">Description</label>
+            </div>
+
+            <div class="form-floating my-3">
+                <input type="file" accept=".jpg, .jpeg" class="form-control" id="ProductImage" placeholder="name@example.com">
+                <label for="ProductImage" class="ms-2">Product Image</label>
+            </div>
+
+        </div>
+        <button id="addBtn" class="btn btn-primary mt-2 ms-auto d-block" disabled onclick="addProduct()">Add</button>
+        <button id="updateBtn" class="btn btn-success mt-2 ms-auto d-block d-none" onclick="updateProduct()">Update</button>
+    </div>
+
+    <div class="container">
+
+         <div class="form-floating my-3">
+                <input type="search" oninput="searchProduct(this.value)" class="form-control" id="ProductSearch" placeholder="name@example.com">
+                <label for="ProductSearch" class="ms-2">Search product name ...</label>
+            </div>
+
+        <div class="container-fluid">
+            <div class="table-responsive">
+                <table class="table text-center">
+            <thead>
+                <tr>
+                    <th scope="col">No.</th>
+                    <th scope="col">Image</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">description</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="myBody">
+                
+                
+            </tbody>
+        </table>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="./js/index.js"></script>
+</body>
+
+</html>
